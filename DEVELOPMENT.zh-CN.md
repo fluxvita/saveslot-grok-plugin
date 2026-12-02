@@ -1,0 +1,42 @@
+# 开发说明
+
+[English](DEVELOPMENT.md) · 简体中文
+
+插件怎么组成、怎么试改动、拉取请求要过哪些检查。安装和使用见 [README](README.zh-CN.md)。拉取请求怎么提、怎么审见[参与贡献](https://github.com/fluxvita/.github/blob/main/CONTRIBUTING.zh-CN.md)：标题用 conventional commits，每个提交 `git commit -s`，不加 AI 署名，squash 合并。
+
+## 组成
+
+本仓库是一个 Grok Build 插件（Grok 插件市场为 Grok Bot 和 Grok Build 上架用的格式）：
+
+| 文件 | 作用 |
+| --- | --- |
+| `.cursor-plugin/plugin.json` | 插件清单：名称 `saveslot`、版本、简介、logo 路径。 |
+| `mcp.json` | 按地址指向托管的 SaveSlot MCP 服务。登录用 OAuth：Grok 以公开客户端身份自行注册（动态客户端注册）；文件里没有密钥。 |
+| `skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候记，以及怎么接上。 |
+| `assets/logo.png` | 列表 logo：带底色的方形 PNG，1024 像素。 |
+
+没有构建步骤，也不用安装依赖：这些文件就是插件本身。`package.json` 只放开发用的脚本。
+
+### 技能
+
+技能说明什么时候适合用 SaveSlot，不催 Grok 去用，也不提别的工具。用户告诉它属于已有表的新数据时，Grok 记下并说明记了什么；用户没说出口的不记。`test/plugin.test.mjs` 会检查这些措辞。
+
+## 准备
+
+Node 24（`.nvmrc`）和 pnpm（`package.json` 的 `packageManager`；`corepack enable` 即可）。
+
+```sh
+pnpm check
+```
+
+`pnpm check` 跑测试：清单和其中的路径、logo、`mcp.json`、技能措辞、README，以及市场「不放二进制」的规定。没有官方校验器可用，这些测试承担市场的提交检查清单。
+
+CI 还会检查拉取请求标题（`pnpm title "<标题>"`）、签名（`pnpm dco`），并扫描密钥。
+
+## 试改动
+
+在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型 **Remote HTTPS**，地址 `https://api.saveslot.ai/mcp`）并认证。用测试账号，不要用自己的真实数据。
+
+## 发布
+
+市场从本仓库上架插件，每次更新都人工审核。需要用户收到的改动，在同一个拉取请求里升 `.cursor-plugin/plugin.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版；合并后由维护者请市场重新索引。

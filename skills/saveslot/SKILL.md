@@ -1,0 +1,43 @@
+---
+name: saveslot
+description: The user's SaveSlot, their long-term record of structured things that change over time (spending, budgets, workouts, body measurements, meals, sleep, tasks, projects, subscriptions and anything else they track), shared by every agent they use. Use it when the user asks about their own records, numbers, progress or past; wants a plan, summary or advice built on their own data; asks to record, correct or delete something; tells you a new fact of a kind they already track; or wants to start tracking something. Also use it to connect SaveSlot when its tools are missing or need sign-in.
+---
+
+# SaveSlot
+
+SaveSlot keeps the user's own records: the things that change over time and that they track, in tables they chose, each value with its sources and history. Every agent the user connects (Grok, ChatGPT, Claude, Codex and others) reads and writes the same copy, so what one agent records, the next one can answer from.
+
+The tools come from the `saveslot` MCP server of this plugin. The server's own instructions say how to read and write correctly. This skill says when SaveSlot fits, and how to connect it.
+
+## When it fits
+
+Any structured fact about the user's life or work that they would want to look up, total, compare or keep correct later. For example:
+
+- money: expenses, income, budgets, subscriptions, bills, savings goals
+- body and health: workouts, weight and other measurements, meals, sleep, medication schedules
+- work and projects: tasks and their status, decisions, deadlines, project progress, clients, orders
+- home and family: schedules, school notices, chores, inventories, maintenance, purchases to make
+- anything else the user already has a table for (`saveslot_catalog` lists them)
+
+## Reading
+
+- **The user asks about their own records, numbers, progress or past** ("how much did I spend on food this month", "when did I last run", "what is still open on project X"): read the relevant tables and answer from the records you find.
+- **The user wants a plan, summary or advice built on their own data** (a weekly review, a budget check, a training plan): read the relevant tables, so the plan rests on their records.
+
+## Recording
+
+- **The user asks you to record, correct or delete something**, or says something was recorded wrongly: do it, and say in your reply what changed, in the user's terms. Leave out internal identifiers (record IDs, versions, write numbers) unless the user asks for them. Revoke only records the user names one by one, after they confirm the list.
+- **The user asks to delete everything, a whole table or many records at once**: do not call `saveslot_write`, not even for part of it: there is no bulk delete. Say so, offer to undo specific entries they name, and point them to https://app.saveslot.ai to manage their account. Reading the tables first to list what is there is fine; revoking them is not.
+- **The user tells you a new fact that fits one of their tables** ("lunch was 38 yuan", "did 5×5 squats at 80 kg", "the contract is signed"): record it, and say in your reply what you recorded.
+- **The user wants to start tracking something new** that no table fits: draft a slot (tables, fields, units), show it, and create it only after they agree.
+
+SaveSlot is not for general knowledge or for facts about other people or the world. Nothing is recorded when the user is only asking, supposing or chatting, and nothing they did not say: an inference stays out of their records.
+
+## Connecting
+
+If the SaveSlot tools are not available, or a call fails with an authorization error, the connection is not set up yet. Tell the user and point them to the steps; they sign in themselves:
+
+1. In Grok Bot, open **Connect apps**, find SaveSlot under **Installed**, and choose **Authenticate**. In Grok Build, sign in when the SaveSlot server asks for it. A browser page opens for signing in to SaveSlot and choosing what Grok may do.
+2. No SaveSlot account yet: create one free at https://saveslot.ai first.
+
+The user can see and revoke this connection on the Agents page at https://app.saveslot.ai.
