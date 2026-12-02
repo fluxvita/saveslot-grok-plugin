@@ -6,12 +6,13 @@
 
 ## 组成
 
-本仓库是一个 Grok Build 插件（Grok 插件市场为 Grok Bot 和 Grok Build 上架用的格式）：
+本仓库是一个插件，Grok Build 的两种形态和 Grok Bot 都能用。Grok Build 编辑器（Agents Window）和它的插件市场（也为 Grok Bot 上架）读 `.cursor-plugin/plugin.json`；Grok Build 终端（`grok`）和 xAI 的插件市场（`xai-org/plugin-marketplace`）读 `.grok-plugin/plugin.json`。两份清单共用同一个技能、logo 和 `mcp.json`：
 
 | 文件 | 作用 |
 | --- | --- |
-| `.cursor-plugin/plugin.json` | 插件清单：名称 `saveslot`、版本、简介、logo 路径。 |
-| `mcp.json` | 按地址指向托管的 SaveSlot MCP 服务。登录用 OAuth：Grok 以公开客户端身份自行注册（动态客户端注册）；文件里没有密钥。 |
+| `.cursor-plugin/plugin.json` | Grok Build 编辑器用的清单：名称 `saveslot`、版本、简介、logo 路径。 |
+| `.grok-plugin/plugin.json` | Grok Build 终端用的清单：名称、版本、简介与上一份相同，`mcpServers` 指向 `mcp.json`（不写的话终端会找 `.mcp.json`）。 |
+| `mcp.json` | 按地址指向托管的 SaveSlot MCP 服务。登录用 OAuth，Grok 第一次用时发起；文件里没有密钥。 |
 | `skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候记，以及怎么接上。 |
 | `assets/logo.png` | 列表 logo：带底色的方形 PNG，1024 像素。 |
 
@@ -35,8 +36,8 @@ CI 还会检查拉取请求标题（`pnpm title "<标题>"`）、签名（`pnpm 
 
 ## 试改动
 
-在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型 **Remote HTTPS**，地址 `https://api.saveslot.ai/mcp`）并认证。用测试账号，不要用自己的真实数据。
+在 Grok Build 终端里，在仓库目录运行 `grok --plugin-dir .`，用 `/plugins` 确认已加载，用 `/mcps` 登录。在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型 **Remote HTTPS**，地址 `https://api.saveslot.ai/mcp`）并认证。用测试账号，不要用自己的真实数据。
 
 ## 发布
 
-市场从本仓库上架插件，每次更新都人工审核。需要用户收到的改动，在同一个拉取请求里升 `.cursor-plugin/plugin.json` 的 `version`，并在 `CHANGELOG.md` 加上这一版；合并后由维护者请市场重新索引。
+市场从本仓库上架插件，每次更新都人工审核。需要用户收到的改动，在同一个拉取请求里升两份清单的 `version`，并在 `CHANGELOG.md` 加上这一版；合并后由维护者请市场重新索引，并更新 `xai-org/plugin-marketplace` 里本插件条目固定的 `sha`。

@@ -14,11 +14,19 @@
 在 Grok Bot 或 Grok Build 的插件市场里安装 **SaveSlot**，然后登录：
 
 - **Grok Bot**：打开 **Connect apps**，在 **Installed** 里找到 SaveSlot，选 **Authenticate**。
-- **Grok Build**：SaveSlot 服务要求登录时按提示登录。
+- **Grok Build 编辑器**（Agents Window）：SaveSlot 服务要求登录时按提示登录。
+- **Grok Build 终端**（`grok`）：输入 `/mcps`，选中 SaveSlot 服务后按 `i`。
 
 浏览器会打开一个页面：登录 SaveSlot（没有账号可以免费注册），选择允许 Grok 做哪些事。之后问一句「这个月吃饭花了多少？」试试。
 
-上架之前想先试，可以在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型选 **Remote HTTPS**，地址填 `https://api.saveslot.ai/mcp`），或在 Grok Build 的 MCP 配置里加上这个服务。
+上架之前想先试，可以在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型选 **Remote HTTPS**，地址填 `https://api.saveslot.ai/mcp`），或在 Grok Build 的 MCP 配置里加上这个服务。在 Grok Build 终端里，也可以从本仓库的克隆直接加载插件：
+
+```sh
+git clone https://github.com/fluxvita/saveslot-grok-plugin.git
+grok --plugin-dir ./saveslot-grok-plugin
+```
+
+或者只加服务：`grok mcp add --transport http saveslot https://api.saveslot.ai/mcp`。
 
 ## Grok 会怎么用
 
@@ -45,6 +53,8 @@
 ## 支持
 
 support@saveslot.ai
+
+这是 SaveSlot 的开发方 FluxVita 制作的社区插件，不是 xAI 官方出品，也不由 xAI 背书或提供支持。
 
 ## 许可证
 

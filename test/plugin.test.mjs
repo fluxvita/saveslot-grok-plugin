@@ -12,6 +12,7 @@ const read = (path) => readFile(new URL(path, root), 'utf8')
 const json = async (path) => JSON.parse(await read(path))
 
 const plugin = await json('.cursor-plugin/plugin.json')
+const grokPlugin = await json('.grok-plugin/plugin.json')
 const mcp = await json('mcp.json')
 const skill = await read('skills/saveslot/SKILL.md')
 
@@ -43,6 +44,18 @@ test('the logo is a square PNG on a background plate (no transparency)', async (
   assert.equal(png[25], 2)
 })
 
+test('the Grok Build terminal manifest is the same plugin, and finds mcp.json', async () => {
+  // The terminal and xai-org/plugin-marketplace read .grok-plugin/ first and look for .mcp.json
+  // unless mcpServers names another file; one mcp.json serves both manifests.
+  for (const key of ['name', 'description', 'version', 'author', 'homepage', 'repository', 'license', 'logo']) {
+    assert.deepEqual(grokPlugin[key], plugin[key], key)
+  }
+  assert.equal(grokPlugin.mcpServers, './mcp.json')
+  await access(new URL(grokPlugin.mcpServers, root))
+  // The marketplace asks for brand-scoped keywords: they decide when Grok suggests the plugin.
+  for (const keyword of grokPlugin.keywords) assert.match(keyword, /saveslot/i)
+})
+
 test('the version in CHANGELOG.md is the manifest version', async () => {
   assert.equal(/^## (\S+)/m.exec(await read('CHANGELOG.md'))?.[1], plugin.version)
 })
@@ -65,6 +78,17 @@ test('the skill records what the user tells it, and nothing they did not say', (
   assert.match(skill, /record it, and say in your reply what you recorded/)
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /nothing they did not say/)
+})
+
+test('the skill deletes only named records, never in bulk, and keeps internal identifiers out of replies', () => {
+  assert.match(skill, /Revoke only records the user names one by one, after they confirm the list\./)
+  assert.match(skill, /do not call `saveslot_write`, not even for part of it: there is no bulk delete/)
+  assert.match(skill, /Leave out internal identifiers \(record IDs, versions, write numbers\)/)
+})
+
+test('the README says the plugin is not made by xAI', async () => {
+  assert.match(await read('README.md'), /not made, endorsed or supported by xAI/)
+  assert.match(await read('README.zh-CN.md'), /不是 xAI 官方出品/)
 })
 
 test('a README of some substance, in English and Chinese', async () => {

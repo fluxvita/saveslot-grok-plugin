@@ -1,0 +1,12 @@
+{
+  "name": "saveslot",
+  "description": "Connect Grok to SaveSlot: the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use.",
+  "version": "0.2.0",
+  "author": { "name": "FluxVita", "email": "support@saveslot.ai" },
+  "homepage": "https://saveslot.ai",
+  "repository": "https://github.com/fluxvita/saveslot-grok-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["saveslot", "saveslot mcp", "saveslot.ai"],
+  "logo": "assets/logo.png",
+  "mcpServers": "./mcp.json"
+}
