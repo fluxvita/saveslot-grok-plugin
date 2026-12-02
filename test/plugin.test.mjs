@@ -23,7 +23,7 @@ test('the manifest: name saveslot in kebab-case, a description, version, Apache-
   assert.match(plugin.version, /^\d+\.\d+\.\d+$/)
   assert.equal(plugin.license, 'Apache-2.0')
   assert.equal(plugin.repository, 'https://github.com/fluxvita/saveslot-grok-plugin')
-  assert.equal(plugin.author.name, 'FluxVita')
+  assert.equal(plugin.author.name, 'Fluxvita Corporation')
 })
 
 test('every path in the manifest is relative, without "..", and exists', async () => {

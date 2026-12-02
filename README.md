@@ -54,7 +54,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its c
 
 support@saveslot.ai
 
-This is a community plugin made by FluxVita, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
+This is a community plugin made by Fluxvita Corporation, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
 
 ## License
 
