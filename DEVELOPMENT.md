@@ -6,12 +6,13 @@ How the plugin is put together, how to try a change, and the checks a pull reque
 
 ## What is in it
 
-The repository is a Grok Build plugin (the format the Grok plugin marketplace lists for Grok Bot and Grok Build):
+The repository is one plugin that loads in both places Grok Build runs, and in Grok Bot. The Grok Build editor (the Agents Window) and its marketplace, which also lists plugins for Grok Bot, read `.cursor-plugin/plugin.json`; the Grok Build terminal (`grok`) and xAI's plugin marketplace (`xai-org/plugin-marketplace`) read `.grok-plugin/plugin.json`. Both manifests use the same skill, logo and `mcp.json`:
 
 | File | What it does |
 | --- | --- |
-| `.cursor-plugin/plugin.json` | The manifest: name `saveslot`, version, description, the logo's path. |
-| `mcp.json` | The hosted SaveSlot MCP server by URL. Sign-in is OAuth: Grok registers itself as a public client (dynamic client registration); no key or secret is in the file. |
+| `.cursor-plugin/plugin.json` | The manifest for the Grok Build editor: name `saveslot`, version, description, the logo's path. |
+| `.grok-plugin/plugin.json` | The manifest for the Grok Build terminal: the same name, version and description, and `mcpServers` pointing at `mcp.json` (the terminal looks for `.mcp.json` otherwise). |
+| `mcp.json` | The hosted SaveSlot MCP server by URL. Sign-in is OAuth, started by Grok on first use; no key or secret is in the file. |
 | `skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to record, and how to connect. |
 | `assets/logo.png` | The listing logo: a square PNG on a background plate, 1024 px. |
 
@@ -35,8 +36,8 @@ CI also checks the pull request title (`pnpm title "<title>"`), the sign-offs (`
 
 ## Trying a change
 
-In Grok Bot, add a custom connector (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`) and authenticate. Use a test account, never your own data.
+In the Grok Build terminal, run `grok --plugin-dir .` from the repository, then `/plugins` to see it loaded and `/mcps` to sign in. In Grok Bot, add a custom connector (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`) and authenticate. Use a test account, never your own data.
 
 ## Releasing
 
-The marketplace lists the plugin from this repository and reviews every update by hand. A change users should receive bumps `version` in `.cursor-plugin/plugin.json` and adds its entry to `CHANGELOG.md`, in the same pull request; after it is merged, the maintainers ask the marketplace to re-index it.
+The marketplace lists the plugin from this repository and reviews every update by hand. A change users should receive bumps `version` in both manifests and adds its entry to `CHANGELOG.md`, in the same pull request; after it is merged, the maintainers ask the marketplace to re-index it, and bump the pinned `sha` in the entry in `xai-org/plugin-marketplace`.

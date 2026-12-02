@@ -14,11 +14,19 @@ The plugin adds two things:
 Install **SaveSlot** from the plugin marketplace in Grok Bot or Grok Build, then sign in:
 
 - **Grok Bot**: open **Connect apps**, find SaveSlot under **Installed**, and choose **Authenticate**.
-- **Grok Build**: sign in when the SaveSlot server asks for it.
+- **Grok Build editor** (the Agents Window): sign in when the SaveSlot server asks for it.
+- **Grok Build terminal** (`grok`): run `/mcps`, select the SaveSlot server and press `i`.
 
 A browser page opens: sign in to SaveSlot (or create a free account) and choose what Grok may do. Then ask, for example, "what did I spend on food this month?".
 
-To try it before it is in the marketplace, add a custom connector in Grok Bot (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`), or add the server to your MCP configuration in Grok Build.
+To try it before it is in the marketplace, add a custom connector in Grok Bot (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`), or add the server to your MCP configuration in Grok Build. In the Grok Build terminal you can also load the plugin from a clone of this repository:
+
+```sh
+git clone https://github.com/fluxvita/saveslot-grok-plugin.git
+grok --plugin-dir ./saveslot-grok-plugin
+```
+
+or add the server alone with `grok mcp add --transport http saveslot https://api.saveslot.ai/mcp`.
 
 ## What Grok does with it
 
@@ -45,6 +53,8 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its c
 ## Support
 
 support@saveslot.ai
+
+This is a community plugin made by FluxVita, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
 
 ## License
 
