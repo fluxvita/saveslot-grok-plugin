@@ -155,6 +155,8 @@ test('the README is ready for the listing, in English and Chinese', () => {
     for (const link of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) {
       assert.ok(text.includes(link), `${lang} README links ${link}`)
     }
+    // The sign-in page says deletion takes effect once it is available; the README says no more than that.
+    assert.match(text, /once SaveSlot offers deletion|SaveSlot 开放删除后才生效/, `${lang} README says deletion is not offered yet`)
     for (const scope of ['saveslot.read', 'saveslot.write', 'saveslot.schema', 'saveslot.delete']) {
       assert.ok(text.includes('`' + scope + '`'), `${lang} README lists the ${scope} permission`)
     }

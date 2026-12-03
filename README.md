@@ -55,7 +55,7 @@ When you sign in, you choose what Grok may do; reading and recording are checked
 | `saveslot.read` | Read your records, their history and sources. |
 | `saveslot.write` | Record, correct and undo entries. |
 | `saveslot.schema` | Create new slots and tables, after you agree to the draft. |
-| `saveslot.delete` | Delete records you name. |
+| `saveslot.delete` | Delete records you name, once SaveSlot offers deletion; until then, entries are undone with `saveslot.write` and kept in history. |
 
 The only address the plugin uses is `https://api.saveslot.ai/mcp`. You can export, correct or delete your data, and see or revoke this connection, at https://app.saveslot.ai.
 
