@@ -30,7 +30,7 @@ test('the manifest: name saveslot in kebab-case, a description, version, Apache-
   assert.match(plugin.version, /^\d+\.\d+\.\d+$/)
   assert.equal(plugin.license, 'Apache-2.0')
   assert.equal(plugin.repository, 'https://github.com/fluxvita/saveslot-grok-plugin')
-  assert.equal(plugin.author.name, 'Fluxvita Corporation')
+  assert.equal(plugin.author.name, 'FluxVita Corporation')
 })
 
 test('every path in the manifest is relative, without "..", and exists', async () => {
@@ -132,7 +132,7 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
 })
 
 test('the README says the plugin is the official one, not made by xAI', async () => {
-  assert.match(await read('README.md'), /The official SaveSlot plugin, made by Fluxvita Corporation/)
+  assert.match(await read('README.md'), /The official SaveSlot plugin, made by FluxVita Corporation/)
   assert.match(await read('README.zh-CN.md'), /这是 SaveSlot 官方插件/)
   assert.doesNotMatch(readmes.en + readmes.zh, /community plugin|社区插件/)
   assert.match(await read('README.md'), /not made, endorsed or supported by xAI/)
