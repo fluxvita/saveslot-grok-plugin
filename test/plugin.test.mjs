@@ -75,7 +75,8 @@ test('the skill describes when to use SaveSlot; it does not press Grok or steer 
 })
 
 test('the skill records what the user tells it, and nothing they did not say', () => {
-  assert.match(skill, /record it, and say in your reply what you recorded/)
+  assert.match(skill, /record it without asking first, and say in one short line of your reply what you recorded/)
+  assert.match(skill, /use SaveSlot only when the user asks for it there/)
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /nothing they did not say/)
 })
