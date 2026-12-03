@@ -10,9 +10,9 @@
 
 | 文件 | 作用 |
 | --- | --- |
-| `.cursor-plugin/plugin.json` | Grok Build 编辑器用的清单：名称 `saveslot`、版本、简介、logo 路径。技能从 `skills/` 读取。 |
+| `.cursor-plugin/plugin.json` | Grok Build 编辑器用的清单：名称 `saveslot`、版本、简介、logo 路径，以及 `minClientVersions`（3.13.0，和市场上带 HTTP MCP 服务的官方插件写法一致）。技能从 `skills/` 读取。 |
 | `.grok-plugin/plugin.json` | Grok Build 终端用的清单：名称、版本、简介与上一份相同，`mcpServers` 指向 `mcp.json`（不写的话终端会找 `.mcp.json`）。 |
-| `mcp.json` | 按地址指向托管的 SaveSlot MCP 服务。登录用 OAuth，Grok 第一次用时发起；文件里没有密钥。 |
+| `mcp.json` | 按地址指向托管的 SaveSlot MCP 服务，`type: http`，并写 `placement: server`，Grok Bot 才会显示连接卡片、发起登录。登录用 OAuth，Grok 第一次用时发起；文件里没有密钥。 |
 | `skills/saveslot/SKILL.md` | 什么时候适合用 SaveSlot、什么时候查、什么时候记，以及怎么接上。 |
 | `skills/start-tracking/SKILL.md` | 开始记录一类新的事：先找合适的表，再起草 Slot，用户同意后才建。 |
 | `skills/progress-review/SKILL.md` | 根据用户的记录做回顾或计划，合计用 SQL 算、空缺要说明；只读不写。 |

@@ -14,7 +14,7 @@
 
 ## 安装
 
-在 Grok Bot 或 Grok Build 的插件市场里安装 **SaveSlot**，然后登录：
+在 Grok Bot 或 Grok Build（原 Cursor）的插件市场里安装 **SaveSlot**，然后登录：
 
 - **Grok Bot**：打开 **Connect apps**，在 **Installed** 里找到 SaveSlot，选 **Authenticate**。
 - **Grok Build 编辑器**（Agents Window）：SaveSlot 服务要求登录时按提示登录。
@@ -46,6 +46,33 @@ grok --plugin-dir ./saveslot-grok-plugin
 - **建表**：只有你同意它给出的草稿后，才会新建表。
 - **群聊**：在群聊等别人也能看到回复的地方，只有你在那里要求时它才用 SaveSlot。
 - **不记**：你只是在问、在假设、在闲聊，或者是它推断出来、你没说出口的，都不记。
+
+## 你授权了什么
+
+登录时由你决定 Grok 能做什么；读取和记录默认勾选：
+
+| 权限 | 允许做什么 |
+| --- | --- |
+| `saveslot.read` | 读取你的记录、历史和来源。 |
+| `saveslot.write` | 记下、更正和撤销条目。 |
+| `saveslot.schema` | 在你同意草稿后，新建 Slot 和表。 |
+| `saveslot.delete` | 删除你点名的记录。 |
+
+插件只访问 `https://api.saveslot.ai/mcp` 这一个地址。导出、更正、删除数据，以及查看或撤销这个连接，都在 https://app.saveslot.ai 。
+
+## 工具
+
+| 工具 | 作用 |
+| --- | --- |
+| `saveslot_catalog` | 列出你的 Slot、表和字段。 |
+| `saveslot_query` | 按表、条件和日期读取记录。 |
+| `saveslot_sql` | 合计、平均和对比，只读。 |
+| `saveslot_history` | 一条记录以前的值。 |
+| `saveslot_sources` | 一个值从哪里来。 |
+| `saveslot_write` | 记下、更正或撤销条目。 |
+| `saveslot_pending` | 等你确认的改动。 |
+| `saveslot_resolve` | 确认或拒绝一项待确认的改动。 |
+| `saveslot_schema_draft` | 你同意后新建 Slot。 |
 
 ## 安全
 
@@ -81,7 +108,7 @@ grok --plugin-dir ./saveslot-grok-plugin
 
 https://saveslot.ai/support 或 support@saveslot.ai
 
-这是 SaveSlot 的开发方 Fluxvita Corporation 制作的社区插件，不是 xAI 官方出品，也不由 xAI 背书或提供支持。
+这是 SaveSlot 官方插件，由 SaveSlot 的开发方 Fluxvita Corporation 制作；不是 xAI 官方出品，也不由 xAI 背书或提供支持。
 
 ## 许可证
 

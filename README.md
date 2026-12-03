@@ -14,7 +14,7 @@ The plugin adds:
 
 ## Install
 
-Install **SaveSlot** from the plugin marketplace in Grok Bot or Grok Build, then sign in:
+Install **SaveSlot** from the plugin marketplace in Grok Bot or Grok Build (formerly Cursor), then sign in:
 
 - **Grok Bot**: open **Connect apps**, find SaveSlot under **Installed**, and choose **Authenticate**.
 - **Grok Build editor** (the Agents Window): sign in when the SaveSlot server asks for it.
@@ -46,6 +46,33 @@ or add the server alone with `grok mcp add --transport http saveslot https://api
 - **Creates new tables** only after you agree to the draft it shows you.
 - **In group chats** and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there.
 - **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
+
+## What you share
+
+When you sign in, you choose what Grok may do; reading and recording are checked already:
+
+| Permission | What it allows |
+| --- | --- |
+| `saveslot.read` | Read your records, their history and sources. |
+| `saveslot.write` | Record, correct and undo entries. |
+| `saveslot.schema` | Create new slots and tables, after you agree to the draft. |
+| `saveslot.delete` | Delete records you name. |
+
+The only address the plugin uses is `https://api.saveslot.ai/mcp`. You can export, correct or delete your data, and see or revoke this connection, at https://app.saveslot.ai.
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `saveslot_catalog` | Lists your slots, tables and fields. |
+| `saveslot_query` | Reads records by table, conditions and dates. |
+| `saveslot_sql` | Totals, averages and comparisons, read-only. |
+| `saveslot_history` | A record's earlier values. |
+| `saveslot_sources` | Where a value came from. |
+| `saveslot_write` | Records, corrects or undoes entries. |
+| `saveslot_pending` | Changes waiting for your confirmation. |
+| `saveslot_resolve` | Confirms or rejects a pending change. |
+| `saveslot_schema_draft` | Creates a new slot once you agree to it. |
 
 ## Safety
 
@@ -81,7 +108,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its c
 
 https://saveslot.ai/support or support@saveslot.ai
 
-This is a community plugin made by Fluxvita Corporation, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
+The official SaveSlot plugin, made by Fluxvita Corporation, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
 
 ## License
 

@@ -8,5 +8,6 @@
   "repository": "https://github.com/fluxvita/saveslot-grok-plugin",
   "license": "Apache-2.0",
   "keywords": ["saveslot", "mcp", "personal-data", "memory", "tracking"],
-  "logo": "assets/logo.png"
+  "logo": "assets/logo.png",
+  "minClientVersions": { "cursor": "3.13.0" }
 }

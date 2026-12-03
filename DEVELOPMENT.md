@@ -10,9 +10,9 @@ The repository is one plugin that loads in both places Grok Build runs, and in G
 
 | File | What it does |
 | --- | --- |
-| `.cursor-plugin/plugin.json` | The manifest for the Grok Build editor: name `saveslot`, version, description, the logo's path. Skills are read from `skills/`. |
+| `.cursor-plugin/plugin.json` | The manifest for the Grok Build editor: name `saveslot`, version, description, the logo's path, and `minClientVersions` (3.13.0, as the marketplace's own plugins with an HTTP MCP server set it). Skills are read from `skills/`. |
 | `.grok-plugin/plugin.json` | The manifest for the Grok Build terminal: the same name, version and description, and `mcpServers` pointing at `mcp.json` (the terminal looks for `.mcp.json` otherwise). |
-| `mcp.json` | The hosted SaveSlot MCP server by URL. Sign-in is OAuth, started by Grok on first use; no key or secret is in the file. |
+| `mcp.json` | The hosted SaveSlot MCP server by URL, `type: http`, with `placement: server` so Grok Bot shows its connection card and starts the sign-in. Sign-in is OAuth, started by Grok on first use; no key or secret is in the file. |
 | `skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to record, and how to connect. |
 | `skills/start-tracking/SKILL.md` | Setting up a new kind of record: look for a table that fits, draft a slot, create it only after the user agrees. |
 | `skills/progress-review/SKILL.md` | A review or plan built on the user's records, with totals from SQL and gaps named; it only reads. |

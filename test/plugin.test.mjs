@@ -54,7 +54,7 @@ test('the logo is a square PNG on a background plate (no transparency)', async (
 test('the Grok Build terminal manifest is the same plugin, and finds mcp.json', async () => {
   // The terminal and xai-org/plugin-marketplace read .grok-plugin/ first and look for .mcp.json
   // unless mcpServers names another file; one mcp.json serves both manifests.
-  for (const key of ['name', 'description', 'version', 'author', 'homepage', 'repository', 'license', 'logo']) {
+  for (const key of ['name', 'displayName', 'description', 'version', 'author', 'homepage', 'repository', 'license', 'logo']) {
     assert.deepEqual(grokPlugin[key], plugin[key], key)
   }
   assert.equal(grokPlugin.mcpServers, './mcp.json')
@@ -68,7 +68,10 @@ test('the version in CHANGELOG.md is the manifest version', async () => {
 })
 
 test('mcp.json at the root: the hosted SaveSlot server by URL, no credential, no static client', () => {
-  assert.deepEqual(mcp, { mcpServers: { saveslot: { url: 'https://api.saveslot.ai/mcp' } } })
+  // type http for Grok Build; placement server so Grok Bot shows the connection card and starts the OAuth sign-in.
+  assert.deepEqual(mcp, {
+    mcpServers: { saveslot: { type: 'http', url: 'https://api.saveslot.ai/mcp', placement: 'server' } },
+  })
 })
 
 test('the skills are saveslot, start-tracking and progress-review, each named after its folder', () => {
@@ -128,7 +131,10 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
   assert.match(skill, /Give the answer in your reply itself/)
 })
 
-test('the README says the plugin is not made by xAI', async () => {
+test('the README says the plugin is the official one, not made by xAI', async () => {
+  assert.match(await read('README.md'), /The official SaveSlot plugin, made by Fluxvita Corporation/)
+  assert.match(await read('README.zh-CN.md'), /这是 SaveSlot 官方插件/)
+  assert.doesNotMatch(readmes.en + readmes.zh, /community plugin|社区插件/)
   assert.match(await read('README.md'), /not made, endorsed or supported by xAI/)
   assert.match(await read('README.zh-CN.md'), /不是 xAI 官方出品/)
 })
@@ -148,6 +154,12 @@ test('the README is ready for the listing, in English and Chinese', () => {
     for (const name of Object.keys(skills)) assert.match(text, new RegExp('`' + name + '`'), `${lang} README lists ${name}`)
     for (const link of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) {
       assert.ok(text.includes(link), `${lang} README links ${link}`)
+    }
+    for (const scope of ['saveslot.read', 'saveslot.write', 'saveslot.schema', 'saveslot.delete']) {
+      assert.ok(text.includes('`' + scope + '`'), `${lang} README lists the ${scope} permission`)
+    }
+    for (const tool of ['catalog', 'query', 'sql', 'history', 'sources', 'write', 'pending', 'resolve', 'schema_draft']) {
+      assert.ok(text.includes('`saveslot_' + tool + '`'), `${lang} README lists saveslot_${tool}`)
     }
     const examples = /^## (?:Example prompts|示例提问)\n\n((?:- .+\n)+)/m.exec(text)?.[1] ?? ''
     assert.ok(examples.split('\n').filter(Boolean).length >= 3, `${lang} README has at least 3 example prompts`)
