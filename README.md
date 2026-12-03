@@ -4,10 +4,13 @@
 
 Connects Grok to [SaveSlot](https://saveslot.ai): the user's long-term record of spending, workouts, budgets, progress and anything else they track, shared by every agent they use, each value with its sources and history. What you record from Grok, ChatGPT, Claude or any other connected agent, the next one can answer from.
 
-The plugin adds two things:
+Use it to ask about your own numbers and progress, get reviews and plans built on your own data, record what you did, and start tracking something new, all in plain language. You need a SaveSlot account; the Free plan is enough, and you can create one when you first sign in.
+
+The plugin adds:
 
 - the SaveSlot MCP server (`https://api.saveslot.ai/mcp`), signed in with OAuth: no API key to copy;
-- a `saveslot` skill that tells Grok when SaveSlot fits, when to read and when to record.
+- a `saveslot` skill that tells Grok when SaveSlot fits, when to read and when to record;
+- a `start-tracking` skill that sets up a new kind of record with your agreement, and a `progress-review` skill that builds a review or plan on your records, only reading.
 
 ## Install
 
@@ -28,14 +31,33 @@ grok --plugin-dir ./saveslot-grok-plugin
 
 or add the server alone with `grok mcp add --transport http saveslot https://api.saveslot.ai/mcp`.
 
+## Example prompts
+
+- "How much did I spend on eating out this month, and how does that compare with last month?"
+- "Did 5×5 squats at 80 kg today."
+- "Give me a weekly review of my training."
+- "I want to start tracking my blood pressure."
+- "The 38 for lunch yesterday was wrong, it was 42."
+
 ## What Grok does with it
 
 - **Reads** your records when you ask about your own numbers, progress or past, or want a plan or summary built on them.
 - **Records** what you ask it to record or correct, and a new fact you tell it that fits one of your tables, and says in its reply what it recorded.
+- **Creates new tables** only after you agree to the draft it shows you.
 - **In group chats** and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there.
 - **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
 
-You can see and revoke the connection on the Agents page at https://app.saveslot.ai.
+## Safety
+
+- There is no bulk delete. Grok undoes only entries you name, after you confirm the list. To clear a table or your whole account, use https://app.saveslot.ai.
+- A change keeps the earlier value in the record's history.
+- The plugin holds no data and runs nothing on your machine: no hooks, commands, scripts or local servers.
+- You can see and revoke the connection on the Agents page at https://app.saveslot.ai.
+
+## Known limitations
+
+- Only a connection that can see every slot can create a new slot.
+- Reviews cover only what was recorded: a day with no entries is a gap, not a zero.
 
 ## Troubleshooting
 
@@ -45,7 +67,11 @@ You can see and revoke the connection on the Agents page at https://app.saveslot
 
 ## Privacy
 
-The plugin holds no data and sends nothing by itself. Grok calls the SaveSlot server only when it uses a SaveSlot tool, with the token from your sign-in. SaveSlot does not use data read or written through Grok to train any model. See https://saveslot.ai/privacy and https://saveslot.ai/terms.
+The plugin sends nothing by itself. Grok calls the SaveSlot server only when it uses a SaveSlot tool, with the token from your sign-in. SaveSlot does not use what Grok writes into SaveSlot, or the records of what it reads, to develop, improve or train any AI or machine-learning model, ours or anyone else's, whatever your training setting (Privacy Policy, section 4).
+
+- Privacy policy: https://saveslot.ai/privacy
+- Consumer Health Data Privacy Policy: https://saveslot.ai/health-privacy/
+- Terms: https://saveslot.ai/terms
 
 ## Contributing
 
@@ -53,7 +79,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its c
 
 ## Support
 
-support@saveslot.ai
+https://saveslot.ai/support or support@saveslot.ai
 
 This is a community plugin made by Fluxvita Corporation, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
 

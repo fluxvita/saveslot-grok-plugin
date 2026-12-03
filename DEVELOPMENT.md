@@ -6,21 +6,23 @@ How the plugin is put together, how to try a change, and the checks a pull reque
 
 ## What is in it
 
-The repository is one plugin that loads in both places Grok Build runs, and in Grok Bot. The Grok Build editor (the Agents Window) and its marketplace, which also lists plugins for Grok Bot, read `.cursor-plugin/plugin.json`; the Grok Build terminal (`grok`) and xAI's plugin marketplace (`xai-org/plugin-marketplace`) read `.grok-plugin/plugin.json`. Both manifests use the same skill, logo and `mcp.json`:
+The repository is one plugin that loads in both places Grok Build runs, and in Grok Bot. The Grok Build editor (the Agents Window) and its marketplace, which also lists plugins for Grok Bot, read `.cursor-plugin/plugin.json`; the Grok Build terminal (`grok`) and xAI's plugin marketplace (`xai-org/plugin-marketplace`) read `.grok-plugin/plugin.json`. Both manifests use the same skills, logo and `mcp.json`; neither lists the skills, as both read every folder under `skills/`:
 
 | File | What it does |
 | --- | --- |
-| `.cursor-plugin/plugin.json` | The manifest for the Grok Build editor: name `saveslot`, version, description, the logo's path. |
+| `.cursor-plugin/plugin.json` | The manifest for the Grok Build editor: name `saveslot`, version, description, the logo's path. Skills are read from `skills/`. |
 | `.grok-plugin/plugin.json` | The manifest for the Grok Build terminal: the same name, version and description, and `mcpServers` pointing at `mcp.json` (the terminal looks for `.mcp.json` otherwise). |
 | `mcp.json` | The hosted SaveSlot MCP server by URL. Sign-in is OAuth, started by Grok on first use; no key or secret is in the file. |
 | `skills/saveslot/SKILL.md` | When SaveSlot fits, when to read, when to record, and how to connect. |
+| `skills/start-tracking/SKILL.md` | Setting up a new kind of record: look for a table that fits, draft a slot, create it only after the user agrees. |
+| `skills/progress-review/SKILL.md` | A review or plan built on the user's records, with totals from SQL and gaps named; it only reads. |
 | `assets/logo.png` | The listing logo: a square PNG on a background plate, 1024 px. |
 
 There is no build step and nothing to install: these files are the plugin. `package.json` only holds the development scripts.
 
-### The skill
+### The skills
 
-The skill describes when SaveSlot fits; it does not press Grok to use it, and it says nothing about other tools. Grok records a new fact the user tells it when it fits one of their tables, and says what it recorded; nothing the user did not say is recorded. `test/plugin.test.mjs` checks these words.
+The skills describe when SaveSlot fits; they do not press Grok to use it, and they say nothing about other tools. With the `saveslot` skill, Grok records a new fact the user tells it when it fits one of their tables, and says what it recorded; nothing the user did not say is recorded. `start-tracking` creates a slot only after the user agrees, and `progress-review` only reads. `test/plugin.test.mjs` checks these words.
 
 ## Setup
 
@@ -30,13 +32,13 @@ Node 24 (`.nvmrc`) and pnpm (`packageManager` in `package.json`; `corepack enabl
 pnpm check
 ```
 
-`pnpm check` runs the tests: the manifest and its paths, the logo, `mcp.json`, the skill's wording, the README, and the marketplace's rule of no binaries. They hold the marketplace's submission checklist, as there is no validator to run.
+`pnpm check` runs the tests: the manifest and its paths, the logo, `mcp.json`, the skills' wording, the README, and the marketplace's rule of no binaries. They hold the marketplace's submission checklist, as there is no validator to run.
 
 CI also checks the pull request title (`pnpm title "<title>"`), the sign-offs (`pnpm dco`) and scans for secrets.
 
 ## Trying a change
 
-In the Grok Build terminal, run `grok --plugin-dir .` from the repository, then `/plugins` to see it loaded and `/mcps` to sign in. In Grok Bot, add a custom connector (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`) and authenticate. Use a test account, never your own data.
+In the Grok Build terminal, run `grok --plugin-dir .` from the repository, then `/plugins` to see it loaded (or `grok plugin validate .`, which also counts the skills) and `/mcps` to sign in. In Grok Bot, add a custom connector (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`) and authenticate. Use a test account, never your own data.
 
 ## Releasing
 

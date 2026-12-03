@@ -15,6 +15,13 @@ const plugin = await json('.cursor-plugin/plugin.json')
 const grokPlugin = await json('.grok-plugin/plugin.json')
 const mcp = await json('mcp.json')
 const skill = await read('skills/saveslot/SKILL.md')
+// Neither manifest lists skills: Grok Build reads every folder under skills/ for both.
+const skills = Object.fromEntries(
+  await Promise.all(
+    (await readdir(new URL('skills/', root))).map(async (name) => [name, await read(`skills/${name}/SKILL.md`)]),
+  ),
+)
+const readmes = { en: await read('README.md'), zh: await read('README.zh-CN.md') }
 
 test('the manifest: name saveslot in kebab-case, a description, version, Apache-2.0', () => {
   assert.equal(plugin.name, 'saveslot')
@@ -64,14 +71,32 @@ test('mcp.json at the root: the hosted SaveSlot server by URL, no credential, no
   assert.deepEqual(mcp, { mcpServers: { saveslot: { url: 'https://api.saveslot.ai/mcp' } } })
 })
 
-test('the skill is named saveslot and says when it fits', () => {
-  assert.match(skill, /^---\nname: saveslot\ndescription: .+\n---\n/)
+test('the skills are saveslot, start-tracking and progress-review, each named after its folder', () => {
+  assert.deepEqual(Object.keys(skills).sort(), ['progress-review', 'saveslot', 'start-tracking'])
+  for (const [name, text] of Object.entries(skills)) {
+    assert.match(text, new RegExp(`^---\\nname: ${name}\\ndescription: .+\\n---\\n`), name)
+  }
+  // Both manifests find them in the default folder; a skills field would override it.
+  assert.equal(plugin.skills, undefined)
+  assert.equal(grokPlugin.skills, undefined)
 })
 
-test('the skill describes when to use SaveSlot; it does not press Grok or steer from other tools', () => {
-  for (const phrase of ['always', 'must', 'prefer', 'before you answer', 'instead of', 'never use']) {
-    assert.doesNotMatch(skill, new RegExp(`\\b${phrase}\\b`, 'i'), `the skill says "${phrase}"`)
+test('no skill presses Grok or steers it from other tools', () => {
+  for (const [name, text] of Object.entries(skills)) {
+    for (const phrase of ['always', 'must', 'prefer', 'before you answer', 'instead of', 'never use']) {
+      assert.doesNotMatch(text, new RegExp(`\\b${phrase}\\b`, 'i'), `${name} says "${phrase}"`)
+    }
   }
+})
+
+test('start-tracking creates a slot only after the user agrees, and progress-review only reads', () => {
+  assert.match(skills['start-tracking'], /Create it only after the user agrees/)
+  assert.match(skills['progress-review'], /It only reads: nothing is recorded or changed/)
+  assert.doesNotMatch(skills['progress-review'], /saveslot_(write|schema_draft|resolve)/)
+  assert.match(skills['progress-review'], /report the numbers it returns rather than adding rows up yourself/i)
+  assert.match(skills['progress-review'], /saveslot_today\(\)/)
+  assert.match(skill, /The `progress-review` skill has the steps/)
+  assert.match(skill, /The `start-tracking` skill has the steps/)
 })
 
 test('the skill records what the user tells it, and nothing they did not say', () => {
@@ -102,6 +127,36 @@ test('the skill keeps the rules the cross-platform runs showed are needed', () =
 test('the README says the plugin is not made by xAI', async () => {
   assert.match(await read('README.md'), /not made, endorsed or supported by xAI/)
   assert.match(await read('README.zh-CN.md'), /不是 xAI 官方出品/)
+})
+
+test('the description and the README say Grok records what the user tells it, and says so', () => {
+  assert.match(plugin.description, /records what you ask it to and new facts you tell it/)
+  assert.match(plugin.description, /creates new tables only after you agree/)
+  assert.doesNotMatch(plugin.description, /asks before recording/)
+  assert.match(readmes.en, /a new fact you tell it that fits one of your tables, and says in its reply what it recorded/)
+  assert.match(readmes.en, /uses SaveSlot only when you ask for it there/)
+  assert.match(readmes.en, /There is no bulk delete/)
+  assert.match(readmes.zh, /没有批量删除/)
+})
+
+test('the README is ready for the listing, in English and Chinese', () => {
+  for (const [lang, text] of Object.entries(readmes)) {
+    for (const name of Object.keys(skills)) assert.match(text, new RegExp('`' + name + '`'), `${lang} README lists ${name}`)
+    for (const link of ['https://saveslot.ai/privacy', 'https://saveslot.ai/terms', 'support@saveslot.ai']) {
+      assert.ok(text.includes(link), `${lang} README links ${link}`)
+    }
+    const examples = /^## (?:Example prompts|示例提问)\n\n((?:- .+\n)+)/m.exec(text)?.[1] ?? ''
+    assert.ok(examples.split('\n').filter(Boolean).length >= 3, `${lang} README has at least 3 example prompts`)
+  }
+})
+
+test('the README says about training what the privacy policy says, section 4', () => {
+  // The policy lists Grok and Grok Build, including Cursor, among the platforms whose data is not used for training.
+  assert.match(
+    readmes.en,
+    /does not use what Grok writes into SaveSlot, or the records of what it reads, to develop, improve or train any AI or machine-learning model, ours or anyone else's, whatever your training setting/,
+  )
+  assert.match(readmes.zh, /都不会用来开发、改进或训练任何 AI 或机器学习模型/)
 })
 
 test('a README of some substance, in English and Chinese', async () => {

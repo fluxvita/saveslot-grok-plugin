@@ -4,10 +4,13 @@
 
 把 Grok 接到 [SaveSlot](https://saveslot.ai)：你长期记录的开销、训练、预算、进度和其他想跟踪的事，所有 Agent 共用一份，每个值都带来源和历史。你在 Grok、ChatGPT、Claude 或其他已接入的 Agent 里记下的，下一个 Agent 都能接着用。
 
-插件加两样东西：
+用它可以问自己的数字和进度，让 Grok 根据你自己的数据做回顾和计划，记下做了什么，或者开始记录一类新的事，都用平常说话的方式。需要一个 SaveSlot 账号，免费版就够用，第一次登录时可以现场注册。
+
+插件包含：
 
 - SaveSlot 的 MCP 服务（`https://api.saveslot.ai/mcp`），用 OAuth 登录，不用复制 API 密钥；
-- 一个 `saveslot` 技能，告诉 Grok 什么时候适合用 SaveSlot、什么时候查、什么时候记。
+- `saveslot` 技能，告诉 Grok 什么时候适合用 SaveSlot、什么时候查、什么时候记；
+- `start-tracking` 技能，经你同意后为一类新记录建好表；`progress-review` 技能，根据你的记录做回顾或计划，只读不写。
 
 ## 安装
 
@@ -28,14 +31,33 @@ grok --plugin-dir ./saveslot-grok-plugin
 
 或者只加服务：`grok mcp add --transport http saveslot https://api.saveslot.ai/mcp`。
 
+## 示例提问
+
+- 「这个月在外面吃饭花了多少？和上个月比呢？」
+- 「今天深蹲 80 公斤 5 组 5 次。」
+- 「帮我做一份这周的训练回顾。」
+- 「我想开始记录血压。」
+- 「昨天午饭记的 38 不对，是 42。」
+
 ## Grok 会怎么用
 
 - **查**：你问到自己的数字、进度或过去的事，或者要根据这些数据做计划、总结时，它去读你的记录。
 - **记**：你让它记下或更正的，以及你告诉它的、属于已有表的新数据，它会记下，并在回复里说明记了什么。
+- **建表**：只有你同意它给出的草稿后，才会新建表。
 - **群聊**：在群聊等别人也能看到回复的地方，只有你在那里要求时它才用 SaveSlot。
 - **不记**：你只是在问、在假设、在闲聊，或者是它推断出来、你没说出口的，都不记。
 
-在 https://app.saveslot.ai 的 Agent 页面可以查看和撤销这个连接。
+## 安全
+
+- 没有批量删除。Grok 只撤销你逐条点名、确认过清单的记录；要清空一张表或整个账号，请到 https://app.saveslot.ai 。
+- 每次修改都会在记录的历史里保留原来的值。
+- 插件本身不保存数据，也不在你的电脑上运行任何东西：没有钩子、命令、脚本或本地服务。
+- 在 https://app.saveslot.ai 的 Agent 页面可以查看和撤销这个连接。
+
+## 已知限制
+
+- 只有能看到全部 Slot 的连接才能新建 Slot。
+- 回顾只覆盖记下来的内容：某天没有记录是空缺，不等于零。
 
 ## 排错
 
@@ -45,7 +67,11 @@ grok --plugin-dir ./saveslot-grok-plugin
 
 ## 隐私
 
-插件本身不保存数据，也不主动往外发任何东西。只有 Grok 调用 SaveSlot 工具时，才带着你登录得到的令牌请求 SaveSlot 服务器。经 Grok 读写的数据，SaveSlot 不用于训练任何模型。详见 https://saveslot.ai/privacy 和 https://saveslot.ai/terms 。
+插件本身不主动往外发任何东西。只有 Grok 调用 SaveSlot 工具时，才带着你登录得到的令牌请求 SaveSlot 服务器。无论你的训练设置如何，Grok 写入 SaveSlot 的内容和它读取的记录，SaveSlot 都不会用来开发、改进或训练任何 AI 或机器学习模型，无论是我们的还是别人的（隐私政策第 4 节）。
+
+- 隐私政策：https://saveslot.ai/privacy
+- 消费者健康数据隐私政策：https://saveslot.ai/health-privacy/
+- 服务条款：https://saveslot.ai/terms
 
 ## 参与贡献
 
@@ -53,7 +79,7 @@ grok --plugin-dir ./saveslot-grok-plugin
 
 ## 支持
 
-support@saveslot.ai
+https://saveslot.ai/support 或 support@saveslot.ai
 
 这是 SaveSlot 的开发方 Fluxvita Corporation 制作的社区插件，不是 xAI 官方出品，也不由 xAI 背书或提供支持。
 
