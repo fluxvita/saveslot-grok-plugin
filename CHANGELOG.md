@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- The README says what the sign-in page says of the `saveslot.delete` permission: it takes effect once SaveSlot offers deletion; until then entries are undone and kept in history.
+
 ## 0.4.0
 
 - Two skills for whole tasks, read by both manifests from `skills/`: `start-tracking` sets up a new kind of record with the user's agreement (and is where an empty SaveSlot starts; once the slot exists it records the entries the user already gave, and says so), and `progress-review` builds a review or plan on the user's records, only reading. The `saveslot` skill points to them.

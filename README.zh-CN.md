@@ -55,7 +55,7 @@ grok plugin install fluxvita/saveslot-grok-plugin
 | `saveslot.read` | 读取你的记录、历史和来源。 |
 | `saveslot.write` | 记下、更正和撤销条目。 |
 | `saveslot.schema` | 在你同意草稿后，新建 Slot 和表。 |
-| `saveslot.delete` | 删除你点名的记录。 |
+| `saveslot.delete` | 删除你点名的记录，SaveSlot 开放删除后才生效；在那之前，撤销条目靠 `saveslot.write`，撤销的内容留在历史里。 |
 
 插件只访问 `https://api.saveslot.ai/mcp` 这一个地址。导出、更正、删除数据，以及查看或撤销这个连接，都在 https://app.saveslot.ai 。
 
