@@ -91,6 +91,8 @@ test('no skill presses Grok or steers it from other tools', () => {
 
 test('start-tracking creates a slot only after the user agrees, and progress-review only reads', () => {
   assert.match(skills['start-tracking'], /Create it only after the user agrees/)
+  assert.match(skills['start-tracking'], /record them once the slot exists, and say in one line what you recorded/)
+  assert.doesNotMatch(skills['start-tracking'], /Offer to record what they already said/)
   assert.match(skills['progress-review'], /It only reads: nothing is recorded or changed/)
   assert.doesNotMatch(skills['progress-review'], /saveslot_(write|schema_draft|resolve)/)
   assert.match(skills['progress-review'], /report the numbers it returns rather than adding rows up yourself/i)
@@ -104,6 +106,8 @@ test('the skill records what the user tells it, and nothing they did not say', (
   assert.match(skill, /use SaveSlot only when the user asks for it there/)
   assert.match(skill, /only asking, supposing or chatting/)
   assert.match(skill, /nothing they did not say/)
+  assert.match(skill, /Ask first only when their words leave out something that decides the record/)
+  assert.match(skill, /A fact that fits none of their tables is not recorded/)
 })
 
 test('the skill deletes only named records, never in bulk, and keeps internal identifiers out of replies', () => {

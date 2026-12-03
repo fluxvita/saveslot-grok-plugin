@@ -42,7 +42,7 @@ or add the server alone with `grok mcp add --transport http saveslot https://api
 ## What Grok does with it
 
 - **Reads** your records when you ask about your own numbers, progress or past, or want a plan or summary built on them.
-- **Records** what you ask it to record or correct, and a new fact you tell it that fits one of your tables, and says in its reply what it recorded.
+- **Records** what you ask it to record or correct, and a new fact you tell it that fits one of your tables, and says in its reply what it recorded. When your words leave out something the record needs, it asks. A fact that fits none of your tables is not recorded.
 - **Creates new tables** only after you agree to the draft it shows you.
 - **In group chats** and anywhere else other people can read the replies, it uses SaveSlot only when you ask for it there.
 - **Never records** what you only ask about, suppose or chat about, or what it inferred and you did not say.
