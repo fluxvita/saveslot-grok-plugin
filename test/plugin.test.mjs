@@ -94,7 +94,7 @@ test('no skill presses Grok or steers it from other tools', () => {
 
 test('start-tracking creates a slot only after the user agrees, and progress-review only reads', () => {
   assert.match(skills['start-tracking'], /Create it only after the user agrees/)
-  assert.match(skills['start-tracking'], /record them once the slot exists, and say in one line what you recorded/)
+  assert.match(skills['start-tracking'], /record them once the slot exists, and say in one short line what you recorded, so they can have it changed or undone/)
   assert.doesNotMatch(skills['start-tracking'], /Offer to record what they already said/)
   assert.match(skills['progress-review'], /It only reads: nothing is recorded or changed/)
   assert.doesNotMatch(skills['progress-review'], /saveslot_(write|schema_draft|resolve)/)
