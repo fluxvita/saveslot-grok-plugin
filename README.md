@@ -107,7 +107,7 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for working on the plugin and running its c
 
 https://saveslot.ai/support or support@saveslot.ai
 
-The official SaveSlot plugin, made by Fluxvita Corporation, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
+The official SaveSlot plugin, made by FluxVita Corporation, the maker of SaveSlot. It is not made, endorsed or supported by xAI.
 
 ## License
 

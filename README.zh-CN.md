@@ -107,7 +107,7 @@ grok plugin install fluxvita/saveslot-grok-plugin
 
 https://saveslot.ai/support 或 support@saveslot.ai
 
-这是 SaveSlot 官方插件，由 SaveSlot 的开发方 Fluxvita Corporation 制作；不是 xAI 官方出品，也不由 xAI 背书或提供支持。
+这是 SaveSlot 官方插件，由 SaveSlot 的开发方 FluxVita Corporation 制作；不是 xAI 官方出品，也不由 xAI 背书或提供支持。
 
 ## 许可证
 
