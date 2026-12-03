@@ -38,7 +38,7 @@ CI 还会检查拉取请求标题（`pnpm title "<标题>"`）、签名（`pnpm 
 
 ## 试改动
 
-在 Grok Build 终端里，在仓库目录运行 `grok --plugin-dir .`，用 `/plugins` 确认已加载（或运行 `grok plugin validate .`，它也会数出技能），用 `/mcps` 登录。在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型 **Remote HTTPS**，地址 `https://api.saveslot.ai/mcp`）并认证。用测试账号，不要用自己的真实数据。
+在 Grok Build 终端里，在仓库目录运行 `grok plugin install --trust .`（装的是目录链接，改动即时生效；`grok plugin uninstall saveslot` 可卸载），用 `/plugins` 确认已加载（或运行 `grok plugin validate .`，它也会数出技能），用 `/mcps` 登录。在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型 **Remote HTTPS**，地址 `https://api.saveslot.ai/mcp`）并认证。用测试账号，不要用自己的真实数据。
 
 ## 发布
 

@@ -22,11 +22,10 @@ Install **SaveSlot** from the plugin marketplace in Grok Bot or Grok Build (form
 
 A browser page opens: sign in to SaveSlot (or create a free account) and choose what Grok may do. Then ask, for example, "what did I spend on food this month?".
 
-To try it before it is in the marketplace, add a custom connector in Grok Bot (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`), or add the server to your MCP configuration in Grok Build. In the Grok Build terminal you can also load the plugin from a clone of this repository:
+To try it before it is in the marketplace, add a custom connector in Grok Bot (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`), or add the server to your MCP configuration in Grok Build. In the Grok Build terminal you can also install the plugin straight from this repository:
 
 ```sh
-git clone https://github.com/fluxvita/saveslot-grok-plugin.git
-grok --plugin-dir ./saveslot-grok-plugin
+grok plugin install fluxvita/saveslot-grok-plugin
 ```
 
 or add the server alone with `grok mcp add --transport http saveslot https://api.saveslot.ai/mcp`.

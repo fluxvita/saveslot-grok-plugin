@@ -197,3 +197,12 @@ test('no binaries beyond the logo, no .DS_Store, no file over 256 KiB', async ()
   }
   await walk(root)
 })
+
+test('the docs use the commands the current Grok Build terminal has', async () => {
+  // grok 1.0 dropped --plugin-dir; a local or GitHub plugin is installed with `grok plugin install`.
+  for (const file of ['README.md', 'README.zh-CN.md', 'DEVELOPMENT.md', 'DEVELOPMENT.zh-CN.md']) {
+    const text = await read(file)
+    assert.doesNotMatch(text, /--plugin-dir/, `${file} uses --plugin-dir, which grok no longer has: use grok plugin install`)
+    assert.match(text, /grok plugin install/, `${file} says how to install the plugin in the terminal`)
+  }
+})

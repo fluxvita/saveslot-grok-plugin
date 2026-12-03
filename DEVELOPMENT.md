@@ -38,7 +38,7 @@ CI also checks the pull request title (`pnpm title "<title>"`), the sign-offs (`
 
 ## Trying a change
 
-In the Grok Build terminal, run `grok --plugin-dir .` from the repository, then `/plugins` to see it loaded (or `grok plugin validate .`, which also counts the skills) and `/mcps` to sign in. In Grok Bot, add a custom connector (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`) and authenticate. Use a test account, never your own data.
+In the Grok Build terminal, run `grok plugin install --trust .` from the repository (it links the folder, so your edits are live; `grok plugin uninstall saveslot` removes it), then `/plugins` to see it loaded (or `grok plugin validate .`, which also counts the skills) and `/mcps` to sign in. In Grok Bot, add a custom connector (**Connect apps** → **Add a custom connector**, type **Remote HTTPS**, server URL `https://api.saveslot.ai/mcp`) and authenticate. Use a test account, never your own data.
 
 ## Releasing
 

@@ -22,11 +22,10 @@
 
 浏览器会打开一个页面：登录 SaveSlot（没有账号可以免费注册），选择允许 Grok 做哪些事。之后问一句「这个月吃饭花了多少？」试试。
 
-上架之前想先试，可以在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型选 **Remote HTTPS**，地址填 `https://api.saveslot.ai/mcp`），或在 Grok Build 的 MCP 配置里加上这个服务。在 Grok Build 终端里，也可以从本仓库的克隆直接加载插件：
+上架之前想先试，可以在 Grok Bot 里添加自定义连接器（**Connect apps** → **Add a custom connector**，类型选 **Remote HTTPS**，地址填 `https://api.saveslot.ai/mcp`），或在 Grok Build 的 MCP 配置里加上这个服务。在 Grok Build 终端里，也可以直接从本仓库安装插件：
 
 ```sh
-git clone https://github.com/fluxvita/saveslot-grok-plugin.git
-grok --plugin-dir ./saveslot-grok-plugin
+grok plugin install fluxvita/saveslot-grok-plugin
 ```
 
 或者只加服务：`grok mcp add --transport http saveslot https://api.saveslot.ai/mcp`。
