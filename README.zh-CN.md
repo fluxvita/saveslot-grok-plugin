@@ -55,7 +55,7 @@ grok --plugin-dir ./saveslot-grok-plugin
 
 support@saveslot.ai
 
-这是 SaveSlot 的开发方 FluxVita 制作的社区插件，不是 xAI 官方出品，也不由 xAI 背书或提供支持。
+这是 SaveSlot 的开发方 Fluxvita Corporation 制作的社区插件，不是 xAI 官方出品，也不由 xAI 背书或提供支持。
 
 ## 许可证
 
